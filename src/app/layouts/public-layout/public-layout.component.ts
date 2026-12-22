@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
@@ -6,4 +6,7 @@ import { RouterOutlet } from '@angular/router';
   imports: [RouterOutlet],
   templateUrl: './public-layout.component.html',
 })
-export class PublicLayoutComponent {}
+export class PublicLayoutComponent {
+  
+  protected readonly logoFailed = signal(false);
+}

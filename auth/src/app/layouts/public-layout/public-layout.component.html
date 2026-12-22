@@ -1,0 +1,18 @@
+
+<main
+  class="flex min-h-screen items-center justify-center bg-primary-main bg-cover bg-center p-4"
+  [style.background-image]="'url(images/auth-bg.jpg)'"
+>
+  <section class="relative w-full max-w-[26rem] rounded-lg bg-surface px-6 py-8 shadow-xl sm:px-8">
+  
+    <div class="mb-5 flex justify-center">
+      @if (logoFailed()) {
+        <span class="font-title text-3xl font-extrabold text-primary-main">قضية</span>
+      } @else {
+        <img src="images/logo.svg" alt="قضية" class="h-16 w-auto" (error)="logoFailed.set(true)" />
+      }
+    </div>
+
+    <router-outlet />
+  </section>
+</main>

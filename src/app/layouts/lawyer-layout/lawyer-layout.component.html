@@ -14,7 +14,10 @@
   </aside>
 
   <div class="flex-1 flex flex-col">
-    <header class="h-14 bg-white border-b px-6 flex items-center">المحامي</header>
+    <header class="h-14 bg-white border-b px-6 flex items-center justify-between">
+      <span>المحامي</span>
+      <app-logout-button />
+    </header>
     <main class="flex-1 p-6">
       <router-outlet />
     </main>
