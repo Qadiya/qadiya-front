@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-
+ 
   --font-title: "Cairo", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Cairo", ui-sans-serif, system-ui, sans-serif;
+
 
   --color-primary-main: #1a2b4c;
   --color-primary-dark: #274174;
@@ -11,12 +12,10 @@
   --color-primary-light: #82abf9;
   --color-primary-lighter: #e9edf4;
 
-
   --color-secondary-gold: #d2b870;
   --color-secondary-light: #fee9ae;
   --color-secondary-muted: #e0d8c4;
   --color-secondary-lighter: #fbf6e8;
-
 
   --color-surface: #fafafa;
   --color-ink: #02101b;
@@ -34,7 +33,6 @@
   --text-title-xl--line-height: 1.25;
   --text-title: 2.5rem;
   --text-title--line-height: 1.25;
-
 
   --text-subtitle-lg: 2.25rem;
   --text-subtitle-lg--line-height: 1.3;
@@ -62,6 +60,16 @@
     outline-offset: 2px;
   }
 }
+
+@utility input-field {
+  @apply w-full rounded-lg border border-border bg-surface py-3 text-sm text-ink outline-none placeholder:text-text-muted focus:border-primary-accent;
+}
+
+
+@utility btn-primary {
+  @apply w-full rounded-lg border border-secondary-gold bg-primary-main py-3 text-base font-semibold text-secondary-gold transition hover:bg-primary-dark disabled:opacity-60;
+}
+
 
 @utility glass {
   background-color: rgb(250 250 250 / 0.85);

@@ -14,8 +14,7 @@ import {
 import { Observable, mergeMap, of, throwError, timer } from 'rxjs';
 
 
-/** كود الـ OTP في وضع الـ mock */
-export const MOCK_OTP = '123456';
+export const MOCK_OTP = '1234';
 
 interface MockAccount {
   password: string;
@@ -65,7 +64,7 @@ export class AuthApiService {
   }
 
   register(dto: RegisterDto): Observable<RegisterResponse> {
-    if (APP_CONFIG.useMockApi) return mockOk({ email: dto.email });
+    if (APP_CONFIG.useMockApi) return this.mockRegister(dto);
     return this.http.post<RegisterResponse>(`${this.base}/register`, this.toRegisterBody(dto));
   }
 
@@ -108,6 +107,24 @@ export class AuthApiService {
       refreshToken: `mock-refresh-token-${account.user.role}`,
       user: account.user,
     });
+  }
+
+
+  private mockRegister(dto: RegisterDto): Observable<RegisterResponse> {
+    const email = dto.email.trim().toLowerCase();
+    if (MOCK_ACCOUNTS.some((a) => a.user.email === email)) {
+      return mockFail(409, 'هذا البريد الإلكتروني مسجّل بالفعل');
+    }
+    const account = mockAccount(
+      email,
+      normalizeMobile(dto.mobile),
+      dto.role,
+      dto.fullName,
+      dto.role === 'lawyer' ? 'pending' : undefined,
+    );
+    account.password = dto.password;
+    MOCK_ACCOUNTS.push(account);
+    return mockOk({ email });
   }
 
   private toRegisterBody(dto: RegisterDto): RegisterDto | FormData {
