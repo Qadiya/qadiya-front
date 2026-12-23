@@ -1,1 +1,284 @@
-<p>dashboard works!</p>
+<div class="mx-auto max-w-7xl space-y-6">
+  <!-- Header & Quick Actions -->
+  <section class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-primary-main sm:text-3xl">
+        أهلاً بك، {{ currentUser()?.fullName || 'أستاذنا' }}
+      </h1>
+      <p class="mt-1 text-sm text-text-muted">
+        ملخص القضايا النشطة، الجلسات القادمة، والاستشارات من مكان واحد.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5">
+      <a
+        routerLink="/lawyer/ai-assistant"
+        class="inline-flex items-center gap-2 rounded-lg border border-secondary-gold bg-secondary-lighter px-4 py-2.5 text-sm font-semibold text-primary-main transition hover:bg-secondary-light"
+      >
+        <app-icon name="sparkles" class="h-4 w-4" />
+        <span>المساعد القانوني</span>
+      </a>
+      <a
+        routerLink="/lawyer/cases"
+        class="inline-flex items-center gap-2 rounded-lg bg-primary-main px-4 py-2.5 text-sm font-semibold text-secondary-gold transition hover:bg-primary-dark"
+      >
+        <app-icon name="plus" class="h-4 w-4" />
+        <span>قضية جديدة</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Verification Banner -->
+  @if (needsVerificationBanner()) {
+    <section class="flex flex-col justify-between gap-3 rounded-xl border border-secondary-gold bg-secondary-lighter p-4 sm:flex-row sm:items-center">
+      <div class="flex items-start gap-3">
+        <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-main text-secondary-gold">
+          <app-icon name="scale" class="h-5 w-5" />
+        </span>
+        <div>
+          <h2 class="text-sm font-bold text-primary-main">حالة توثيق الحساب المهني</h2>
+          <p class="mt-0.5 text-xs text-text-muted">
+            @switch (verificationStatus()) {
+              @case ('pending') {
+                طلب التوثيق قيد المراجعة من الإدارة، وستصلك رسالة فور اعتماده.
+              }
+              @case ('needs_correction') {
+                يرجى مراجعة ملاحظات الإدارة وتصحيح بيانات التوثيق لإتمام تفعيل الحساب.
+              }
+              @case ('rejected') {
+                تم رفض طلب التوثيق السابق، يمكنك إعادة تقديم المستندات من صفحة الملف المهني.
+              }
+              @default {
+                أكمل توثيق كارنيه النقابة لتفعيل جميع صلاحيات الاستشارات والمجتمع القانوني.
+              }
+            }
+          </p>
+        </div>
+      </div>
+
+      <a
+        routerLink="/lawyer/profile"
+        class="inline-flex shrink-0 items-center justify-center rounded-lg bg-primary-main px-4 py-2 text-xs font-semibold text-secondary-gold transition hover:bg-primary-dark"
+      >
+        إدارة التوثيق
+      </a>
+    </section>
+  }
+
+  <!-- KPI Cards -->
+  <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <a
+      routerLink="/lawyer/cases"
+      class="group rounded-xl border border-border bg-white p-5 transition hover:border-primary-accent"
+    >
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-medium text-text-muted">القضايا النشطة</span>
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-lighter text-primary-main">
+          <app-icon name="briefcase" class="h-5 w-5" />
+        </span>
+      </div>
+      <p class="mt-3 text-3xl font-bold text-primary-main">{{ dashboard().stats.activeCases }}</p>
+      <p class="mt-1 text-xs text-text-muted">عرض كل ملفات القضايا</p>
+    </a>
+
+    <a
+      routerLink="/lawyer/calendar"
+      class="group rounded-xl border border-border bg-white p-5 transition hover:border-primary-accent"
+    >
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-medium text-text-muted">الجلسات القادمة</span>
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary-lighter text-primary-main">
+          <app-icon name="calendar" class="h-5 w-5" />
+        </span>
+      </div>
+      <p class="mt-3 text-3xl font-bold text-primary-main">{{ dashboard().stats.upcomingSessions }}</p>
+      <p class="mt-1 text-xs text-text-muted">خلال هذا الأسبوع</p>
+    </a>
+
+    <a
+      routerLink="/lawyer/consultations"
+      class="group rounded-xl border border-border bg-white p-5 transition hover:border-primary-accent"
+    >
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-medium text-text-muted">طلبات الاستشارة</span>
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-lighter text-primary-main">
+          <app-icon name="message" class="h-5 w-5" />
+        </span>
+      </div>
+      <p class="mt-3 text-3xl font-bold text-primary-main">{{ dashboard().stats.pendingConsultations }}</p>
+      <p class="mt-1 text-xs text-text-muted">بانتظار المراجعة أو الموعد</p>
+    </a>
+
+    <a
+      routerLink="/lawyer/finance"
+      class="group rounded-xl border border-border bg-white p-5 transition hover:border-primary-accent"
+    >
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-medium text-text-muted">إيرادات الشهر</span>
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-success-soft text-success">
+          <app-icon name="wallet" class="h-5 w-5" />
+        </span>
+      </div>
+      <p class="mt-3 text-3xl font-bold text-primary-main">
+        {{ dashboard().stats.monthlyRevenue.toLocaleString('en-US') }}
+        <span class="text-sm font-semibold text-text-muted">ج.م</span>
+      </p>
+      <p class="mt-1 text-xs text-text-muted">الأتعاب والاستشارات المحصّلة</p>
+    </a>
+  </section>
+
+  <!-- Main Content Grid -->
+  <section class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <!-- Recent Cases -->
+    <div class="rounded-xl border border-border bg-white p-5 lg:col-span-7">
+      <div class="mb-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-primary-main">أحدث القضايا</h2>
+          <p class="text-xs text-text-muted">آخر الملفات المحدثة في مكتبك</p>
+        </div>
+        <a routerLink="/lawyer/cases" class="text-xs font-semibold text-primary-accent hover:underline">
+          عرض الكل
+        </a>
+      </div>
+
+      <div class="divide-y divide-border">
+        @for (item of dashboard().recentCases; track item.id) {
+          <div class="flex items-center justify-between gap-3 py-3.5 first:pt-1 last:pb-1">
+            <div class="min-w-0">
+              <p class="truncate text-sm font-bold text-primary-main">{{ item.caseTitle }}</p>
+              <p class="mt-0.5 text-xs text-text-muted">
+                {{ item.clientName }} • {{ item.caseNumber }}
+              </p>
+            </div>
+            <span
+              class="shrink-0 rounded-md px-2.5 py-1 text-xs font-semibold"
+              [class]="caseBadgeClass(item.status)"
+            >
+              {{ item.status }}
+            </span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Upcoming Sessions -->
+    <div class="rounded-xl border border-border bg-white p-5 lg:col-span-5">
+      <div class="mb-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-primary-main">الجلسات القادمة</h2>
+          <p class="text-xs text-text-muted">مواعيد المحاكم والأجندة</p>
+        </div>
+        <a routerLink="/lawyer/calendar" class="text-xs font-semibold text-primary-accent hover:underline">
+          الأجندة
+        </a>
+      </div>
+
+      <div class="space-y-3">
+        @for (session of dashboard().upcomingSessions; track session.id) {
+          <div class="rounded-lg border border-border bg-surface p-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-sm font-bold text-primary-main">{{ session.title }}</p>
+              <span class="shrink-0 rounded bg-primary-lighter px-2 py-0.5 text-xs font-semibold text-primary-main">
+                {{ session.dateLabel }}
+              </span>
+            </div>
+            <p class="mt-1 text-xs text-text-muted">{{ session.court }}</p>
+            <div class="mt-2 flex items-center gap-3 text-xs text-text-muted">
+              <span class="inline-flex items-center gap-1">
+                <app-icon name="clock" class="h-3.5 w-3.5" />
+                {{ session.timeLabel }}
+              </span>
+              <span>رقم: {{ session.caseNumber }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Pending Consultations -->
+    <div class="rounded-xl border border-border bg-white p-5 lg:col-span-6">
+      <div class="mb-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-primary-main">الاستشارات القادمة</h2>
+          <p class="text-xs text-text-muted">حجوزات العملاء الأونلاين والمكتبية</p>
+        </div>
+        <a routerLink="/lawyer/consultations" class="text-xs font-semibold text-primary-accent hover:underline">
+          إدارة الاستشارات
+        </a>
+      </div>
+
+      <div class="divide-y divide-border">
+        @for (consult of dashboard().pendingConsultations; track consult.id) {
+          <div class="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-1">
+            <div class="min-w-0">
+              <p class="truncate text-sm font-bold text-primary-main">{{ consult.clientName }}</p>
+              <p class="mt-0.5 truncate text-xs text-text-muted">{{ consult.topic }}</p>
+              <p class="mt-1 text-xs text-primary-accent">{{ consult.scheduledAt }}</p>
+            </div>
+            <div class="flex shrink-0 flex-col items-end gap-1.5">
+              <span class="rounded bg-primary-lighter px-2 py-0.5 text-xs font-semibold text-primary-main">
+                {{ consult.method === 'ONLINE' ? 'أونلاين' : 'مكتبية' }}
+              </span>
+              <span
+                class="rounded px-2 py-0.5 text-xs font-semibold"
+                [class]="consult.status === 'CONFIRMED' ? 'bg-success-soft text-success' : 'bg-secondary-light text-primary-main'"
+              >
+                {{ consult.status === 'CONFIRMED' ? 'مؤكدة' : 'قيد الانتظار' }}
+              </span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Tasks -->
+    <div class="rounded-xl border border-border bg-white p-5 lg:col-span-6">
+      <div class="mb-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-primary-main">المهام اليومية</h2>
+          <p class="text-xs text-text-muted">متابعة مهام القضايا والفريق</p>
+        </div>
+        <a routerLink="/lawyer/calendar" class="text-xs font-semibold text-primary-accent hover:underline">
+          كل المهام
+        </a>
+      </div>
+
+      <div class="space-y-2.5">
+        @for (task of dashboard().tasks; track task.id) {
+          <button
+            type="button"
+            (click)="toggleTask(task.id)"
+            class="flex w-full items-center justify-between gap-3 rounded-lg border border-border p-3 text-start transition hover:bg-surface"
+          >
+            <div class="flex min-w-0 items-center gap-3">
+              <span
+                class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border"
+                [class]="task.done ? 'border-success bg-success text-white' : 'border-border bg-white'"
+              >
+                @if (task.done) {
+                  <app-icon name="check-circle" class="h-4 w-4" />
+                }
+              </span>
+              <div class="min-w-0">
+                <p
+                  class="truncate text-sm font-semibold"
+                  [class]="task.done ? 'text-text-muted line-through' : 'text-primary-main'"
+                >
+                  {{ task.title }}
+                </p>
+                <p class="mt-0.5 text-xs text-text-muted">{{ task.dueLabel }}</p>
+              </div>
+            </div>
+
+            <span
+              class="shrink-0 rounded px-2 py-0.5 text-xs font-semibold"
+              [class]="priorityBadgeClass(task.priority)"
+            >
+              {{ priorityLabel(task.priority) }}
+            </span>
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+</div>

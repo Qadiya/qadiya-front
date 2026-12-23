@@ -1,0 +1,140 @@
+<div class="mx-auto max-w-6xl space-y-6">
+  <!-- Header -->
+  <header>
+    <h1 class="text-3xl font-extrabold text-primary-main sm:text-4xl">مستندات التوثيق</h1>
+    <p class="mt-1 text-sm text-text-muted">الملف المهني / طلب توثيق المحامي</p>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
+    <section class="rounded-xl border border-border bg-surface p-6">
+      <h2 class="text-lg font-extrabold text-primary-main">البيانات اللازمة للتوثيق</h2>
+
+      <div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div>
+          <label for="vFullName" class="mb-1.5 block text-xs font-medium text-text-muted">
+            الاسم الكامل
+          </label>
+          <input
+            id="vFullName"
+            type="text"
+            formControlName="fullName"
+            class="w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-medium text-primary-main outline-none focus:border-primary-accent"
+          />
+        </div>
+
+        <div>
+          <label for="vArea" class="mb-1.5 block text-xs font-medium text-text-muted">
+            المحافظة والمنطقة
+          </label>
+          <input
+            id="vArea"
+            type="text"
+            formControlName="area"
+            class="w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-medium text-primary-main outline-none focus:border-primary-accent"
+          />
+        </div>
+
+        <div>
+          <label for="vSpec" class="mb-1.5 block text-xs font-medium text-text-muted">
+            التخصص
+          </label>
+          <input
+            id="vSpec"
+            type="text"
+            formControlName="specializations"
+            class="w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-medium text-primary-main outline-none focus:border-primary-accent"
+          />
+        </div>
+
+        <div>
+          <label for="vExp" class="mb-1.5 block text-xs font-medium text-text-muted">
+            سنوات الخبرة
+          </label>
+          <input
+            id="vExp"
+            type="number"
+            min="0"
+            formControlName="experienceYears"
+            class="w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-medium text-primary-main outline-none focus:border-primary-accent"
+          />
+        </div>
+      </div>
+
+      <!-- 3 Upload Cards -->
+      <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <!-- Bar Card -->
+        <div class="flex flex-col items-center justify-between rounded-xl border border-dashed border-border bg-white p-5 text-center">
+          <div>
+            <p class="text-sm font-extrabold text-primary-main">بطاقة نقابة المحامين</p>
+            <p class="mt-1 text-xs text-text-muted">
+              {{ barCardFile() || 'نسخة من بطاقة النقابة' }}
+            </p>
+          </div>
+          <label class="mt-4 inline-flex cursor-pointer items-center justify-center rounded-xl border border-secondary-gold bg-white px-5 py-2 text-xs font-bold text-primary-main transition hover:bg-secondary-lighter">
+            <input
+              type="file"
+              accept="image/*,.pdf"
+              class="hidden"
+              (change)="onFileChange($event, 'barCard')"
+            />
+            <span>اختيار ملف</span>
+          </label>
+        </div>
+
+        <!-- National ID -->
+        <div class="flex flex-col items-center justify-between rounded-xl border border-dashed border-border bg-white p-5 text-center">
+          <div>
+            <p class="text-sm font-extrabold text-primary-main">إثبات الهوية</p>
+            <p class="mt-1 text-xs text-text-muted">
+              {{ nationalIdFile() || 'نسخة واضحة من وثيقة الهوية' }}
+            </p>
+          </div>
+          <label class="mt-4 inline-flex cursor-pointer items-center justify-center rounded-xl border border-secondary-gold bg-white px-5 py-2 text-xs font-bold text-primary-main transition hover:bg-secondary-lighter">
+            <input
+              type="file"
+              accept="image/*,.pdf"
+              class="hidden"
+              (change)="onFileChange($event, 'nationalId')"
+            />
+            <span>اختيار ملف</span>
+          </label>
+        </div>
+
+        <!-- Personal Photo -->
+        <div class="flex flex-col items-center justify-between rounded-xl border border-dashed border-border bg-white p-5 text-center">
+          <div>
+            <p class="text-sm font-extrabold text-primary-main">الصورة الشخصية</p>
+            <p class="mt-1 text-xs text-text-muted">
+              {{ personalPhotoFile() || 'صورة واضحة للملف المهني' }}
+            </p>
+          </div>
+          <label class="mt-4 inline-flex cursor-pointer items-center justify-center rounded-xl border border-secondary-gold bg-white px-5 py-2 text-xs font-bold text-primary-main transition hover:bg-secondary-lighter">
+            <input
+              type="file"
+              accept="image/*"
+              class="hidden"
+              (change)="onFileChange($event, 'personalPhoto')"
+            />
+            <span>اختيار ملف</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <div class="flex items-center justify-end gap-3">
+      <a
+        routerLink="/lawyer/profile"
+        class="inline-flex items-center justify-center rounded-xl border border-secondary-gold bg-white px-7 py-2.5 text-sm font-bold text-primary-main transition hover:bg-secondary-lighter"
+      >
+        إلغاء
+      </a>
+      <button
+        type="submit"
+        class="inline-flex items-center justify-center rounded-xl border border-secondary-gold bg-primary-main px-8 py-2.5 text-sm font-bold text-secondary-gold transition hover:bg-primary-dark"
+      >
+        إرسال طلب التوثيق
+      </button>
+    </div>
+  </form>
+</div>

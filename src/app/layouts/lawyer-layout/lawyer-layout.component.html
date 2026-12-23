@@ -1,24 +1,77 @@
-<div class="flex min-h-screen bg-gray-50">
-  <aside class="w-64 shrink-0 bg-white border-e p-4">
-    <h2 class="text-xl font-bold text-blue-600 mb-6">Qadiya</h2>
-    <nav class="flex flex-col gap-1">
+<div class="flex h-screen overflow-hidden bg-surface text-ink">
+  <!-- Mobile backdrop -->
+  @if (mobileMenuOpen()) {
+    <div
+      class="fixed inset-0 z-30 bg-ink/40 backdrop-blur-xs lg:hidden"
+      (click)="closeMobileMenu()"
+    ></div>
+  }
+
+  <!-- Fixed Right RTL Sidebar -->
+  <aside
+    class="fixed inset-y-0 start-0 z-40 flex h-screen w-64 shrink-0 flex-col bg-primary-main text-white transition-transform duration-200 lg:static lg:translate-x-0"
+    [class.translate-x-0]="mobileMenuOpen()"
+    [class.translate-x-full]="!mobileMenuOpen()"
+  >
+    <!-- Sidebar Brand (Logo) -->
+    <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+      <a routerLink="/lawyer/dashboard" (click)="closeMobileMenu()" class="flex flex-col gap-1.5">
+        <img
+          src="images/logo-sidebar.png"
+          alt="قضية"
+          class="h-20 w-auto self-start object-contain"
+        />
+        <p class="text-xs text-secondary-muted">مساحة عمل المحامي</p>
+      </a>
+
+      <button
+        type="button"
+        (click)="closeMobileMenu()"
+        class="rounded-lg p-1.5 text-white/80 hover:bg-white/10 lg:hidden"
+        aria-label="إغلاق القائمة"
+      >
+        <app-icon name="x" class="h-5 w-5" />
+      </button>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
       @for (link of links; track link.path) {
         <a
           [routerLink]="link.path"
-          routerLinkActive="bg-blue-50 text-blue-600"
-          class="rounded-lg px-3 py-2 hover:bg-gray-100"
-          >{{ link.label }}</a
+          routerLinkActive="bg-primary-accent text-secondary-gold shadow-xs"
+          (click)="closeMobileMenu()"
+          class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium text-white/85 transition hover:bg-primary-dark hover:text-white"
         >
+          <app-icon [name]="link.icon" class="h-4.5 w-4.5 shrink-0" />
+          <span>{{ link.label }}</span>
+        </a>
       }
     </nav>
+
+    <!-- Sidebar Footer (Logout) -->
+    <div class="border-t border-white/10 p-3">
+      <app-logout-button variant="sidebar" />
+    </div>
   </aside>
 
-  <div class="flex-1 flex flex-col">
-    <header class="h-14 bg-white border-b px-6 flex items-center justify-between">
-      <span>المحامي</span>
-      <app-logout-button />
-    </header>
-    <main class="flex-1 p-6">
+  <!-- Scrollable Page Area -->
+  <div class="flex min-w-0 flex-1 flex-col overflow-y-auto">
+    <!-- Mobile Menu Trigger Only -->
+    <div class="flex items-center justify-between px-4 pt-4 lg:hidden">
+      <button
+        type="button"
+        (click)="toggleMobileMenu()"
+        class="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-3 py-2 text-sm font-semibold text-primary-main hover:bg-primary-lighter"
+        aria-label="فتح القائمة"
+      >
+        <app-icon name="menu" class="h-5 w-5" />
+        <span>القائمة</span>
+      </button>
+    </div>
+
+    <!-- Page Content -->
+    <main class="flex-1 p-4 sm:px-6 sm:py-4">
       <router-outlet />
     </main>
   </div>
