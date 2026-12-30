@@ -5,12 +5,16 @@
 
 <div class="text-center">
   <h1 class="text-2xl font-extrabold text-primary-main">مرحبا بك في قضية</h1>
-  <p class="mt-1 mb-5 text-lg font-light text-primary-main">أنشئ حساب محامي للمتابعة</p>
+  <p class="mt-1 mb-5 text-lg font-light text-primary-main">أنشئ حسابك للمتابعة</p>
 </div>
 
-<app-role-tabs active="lawyer" />
+<!-- نوع الحساب: ولا واحد مختار في الأول -->
+<app-role-tabs [active]="role()" (roleChange)="selectRole($event)" />
+@if (roleError(); as e) {
+  <p class="mb-3 text-xs text-danger">{{ e }}</p>
+}
 
-<form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4" novalidate>
+<form [formGroup]="form" (ngSubmit)="submit()" class="mt-4 flex flex-col gap-4" novalidate>
   @if (errorMessage(); as msg) {
     <div role="alert" class="rounded-lg bg-danger-soft px-4 py-2 text-sm text-danger">{{ msg }}</div>
   }
@@ -44,7 +48,7 @@
     <label for="mobile" class="sr-only">رقم الهاتف</label>
     <div class="relative">
       <app-icon name="phone" class="pointer-events-none absolute inset-y-0 start-3 my-auto h-5 w-5 text-text-muted" />
-      <input id="mobile" type="tel" inputmode="tel" formControlName="mobile" autocomplete="tel" placeholder="رقم الهاتف" class="input-field ps-11 pe-4" />
+      <input id="mobile" type="text" inputmode="tel" formControlName="mobile" autocomplete="tel" placeholder="رقم الهاتف" class="input-field ps-11 pe-4" />
     </div>
     @if (error('mobile'); as e) {
       <p class="mt-1 text-xs text-danger">{{ e }}</p>
@@ -70,7 +74,7 @@
         [attr.aria-label]="showPassword() ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'"
         class="absolute inset-y-0 end-3 my-auto h-5 w-5 text-text-muted"
       >
-        <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" class="h-5 w-5" />
+        <app-icon [name]="showPassword() ? 'eye' : 'eye-off'" class="h-5 w-5" />
       </button>
     </div>
     @if (error('password'); as e) {
@@ -96,14 +100,6 @@
       <p class="mt-1 text-xs text-danger">{{ e }}</p>
     }
   </div>
-
-  <!-- كارنيه النقابة -->
-  <app-file-upload
-    inputId="barCard"
-    label="بطاقة نقابة المحامين"
-    [(file)]="barCard"
-    [externalError]="barCardError()"
-  />
 
   <!-- الموافقة على الشروط -->
   <div>

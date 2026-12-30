@@ -6,17 +6,9 @@ export const AUTH_ROUTES: Routes = [
     path: 'login',
     loadComponent: () => import('@features/auth/pages/login/login.page').then((m) => m.LoginPage),
   },
-
-  { path: 'register', pathMatch: 'full', redirectTo: 'register/client' },
   {
-    path: 'register/client',
-    loadComponent: () =>
-      import('@features/auth/pages/register-client/register-client.page').then((m) => m.RegisterClientPage),
-  },
-  {
-    path: 'register/lawyer',
-    loadComponent: () =>
-      import('@features/auth/pages/register-lawyer/register-lawyer.page').then((m) => m.RegisterLawyerPage),
+    path: 'register',
+    loadComponent: () => import('@features/auth/pages/register/register.page').then((m) => m.RegisterPage),
   },
   {
     path: 'verify-email',

@@ -1,7 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AUTH_ROUTES_PATHS } from '@core/constants/routes.constants';
+import { RegisterableRole } from '@core/models';
 import { IconComponent } from '@shared/components/icon/icon.component';
 import { getApiErrorMessage } from '@shared/utils/http-error.util';
 import {
@@ -16,18 +17,22 @@ import { AuthApiService } from '../../services/auth-api.service';
 
 type RegisterField = 'fullName' | 'email' | 'mobile' | 'password' | 'confirmPassword';
 
-/** تسجيل حساب عميل */
+
 @Component({
-  selector: 'app-register-client',
+  selector: 'app-register',
   imports: [ReactiveFormsModule, RouterLink, IconComponent, RoleTabsComponent],
-  templateUrl: './register-client.page.html',
+  templateUrl: './register.page.html',
 })
-export class RegisterClientPage {
+export class RegisterPage {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly api = inject(AuthApiService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   protected readonly paths = AUTH_ROUTES_PATHS;
+
+  protected readonly role = signal<RegisterableRole | null>(this.initialRole());
+  protected readonly roleError = signal<string | null>(null);
 
   protected readonly form = this.fb.group(
     {
@@ -45,6 +50,11 @@ export class RegisterClientPage {
   protected readonly loading = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
 
+  protected selectRole(role: RegisterableRole): void {
+    this.role.set(role);
+    this.roleError.set(null);
+  }
+
   protected error(field: RegisterField): string | null {
     return getFirstError(this.form.controls[field]);
   }
@@ -55,7 +65,10 @@ export class RegisterClientPage {
   }
 
   protected submit(): void {
-    if (this.form.invalid) {
+    const role = this.role();
+    this.roleError.set(role ? null : 'اختر نوع الحساب (محامي أو عميل)');
+
+    if (!role || this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
@@ -64,7 +77,7 @@ export class RegisterClientPage {
     this.errorMessage.set(null);
     const { fullName, email, mobile, password } = this.form.getRawValue();
 
-    this.api.register({ role: 'client', fullName, email, mobile, password }).subscribe({
+    this.api.register({ role, fullName, email, mobile, password }).subscribe({
       next: (res) => {
         this.router.navigateByUrl(this.paths.verifyEmail, {
           state: { email: res.email, purpose: 'verify-email' },
@@ -75,5 +88,10 @@ export class RegisterClientPage {
         this.errorMessage.set(getApiErrorMessage(err, 'تعذّر إنشاء الحساب، حاول مرة أخرى.'));
       },
     });
+  }
+
+  private initialRole(): RegisterableRole | null {
+    const role = this.route.snapshot.queryParamMap.get('role');
+    return role === 'lawyer' || role === 'client' ? role : null;
   }
 }
