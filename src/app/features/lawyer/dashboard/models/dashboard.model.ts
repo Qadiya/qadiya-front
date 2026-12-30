@@ -1,4 +1,4 @@
-export type CaseStatusLabel = 'منظورة' | 'مرفوعة' | 'محالة' | 'قبل رفع الدعوى';
+import { CaseStatus, Priority } from '@shared/models/status.model';
 
 export interface DashboardStats {
   activeCases: number;
@@ -12,7 +12,7 @@ export interface RecentCaseItem {
   caseTitle: string;
   caseNumber: string;
   clientName: string;
-  status: CaseStatusLabel;
+  status: CaseStatus;
 }
 
 export interface UpcomingSessionItem {
@@ -37,7 +37,7 @@ export interface DashboardTaskItem {
   id: string;
   title: string;
   dueLabel: string;
-  priority: 'HIGH' | 'MEDIUM' | 'LOW';
+  priority: Priority;
   done: boolean;
 }
 

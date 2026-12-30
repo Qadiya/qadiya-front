@@ -152,9 +152,9 @@
             </div>
             <span
               class="shrink-0 rounded-md px-2.5 py-1 text-xs font-semibold"
-              [class]="caseBadgeClass(item.status)"
+              [class]="caseBadgeClass[item.status]"
             >
-              {{ item.status }}
+              {{ caseStatusLabel[item.status] }}
             </span>
           </div>
         }
@@ -272,9 +272,9 @@
 
             <span
               class="shrink-0 rounded px-2 py-0.5 text-xs font-semibold"
-              [class]="priorityBadgeClass(task.priority)"
+              [class]="priorityBadgeClass[task.priority]"
             >
-              {{ priorityLabel(task.priority) }}
+              {{ priorityLabel[task.priority] }}
             </span>
           </button>
         }

@@ -2,7 +2,12 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { AuthService } from '@core/services/auth.service';
 import { IconComponent } from '@shared/components/icon/icon.component';
-import { CaseStatusLabel } from '../../models/dashboard.model';
+import {
+  CASE_STATUS_BADGE_CLASS,
+  CASE_STATUS_LABEL,
+  PRIORITY_BADGE_CLASS,
+  PRIORITY_LABEL,
+} from '@shared/utils/status-maps';
 import { LawyerDashboardService } from '../../services/dashboard.service';
 
 @Component({
@@ -26,40 +31,10 @@ export class DashboardPage {
     () => this.verificationStatus() !== 'approved',
   );
 
-  protected caseBadgeClass(status: CaseStatusLabel): string {
-    switch (status) {
-      case 'منظورة':
-        return 'bg-primary-main text-white';
-      case 'مرفوعة':
-        return 'border border-border bg-white text-ink';
-      case 'محالة':
-        return 'bg-secondary-muted text-ink';
-      case 'قبل رفع الدعوى':
-        return 'bg-primary-lighter text-text-muted';
-    }
-  }
-
-  protected priorityBadgeClass(priority: 'HIGH' | 'MEDIUM' | 'LOW'): string {
-    switch (priority) {
-      case 'HIGH':
-        return 'bg-danger-soft text-danger';
-      case 'MEDIUM':
-        return 'bg-secondary-light text-primary-main';
-      case 'LOW':
-        return 'bg-primary-lighter text-primary-dark';
-    }
-  }
-
-  protected priorityLabel(priority: 'HIGH' | 'MEDIUM' | 'LOW'): string {
-    switch (priority) {
-      case 'HIGH':
-        return 'عاجل';
-      case 'MEDIUM':
-        return 'متوسط';
-      case 'LOW':
-        return 'عادي';
-    }
-  }
+  protected readonly caseBadgeClass = CASE_STATUS_BADGE_CLASS;
+  protected readonly caseStatusLabel = CASE_STATUS_LABEL;
+  protected readonly priorityBadgeClass = PRIORITY_BADGE_CLASS;
+  protected readonly priorityLabel = PRIORITY_LABEL;
 
   protected toggleTask(taskId: string): void {
     this.dashboardService.toggleTask(taskId);
