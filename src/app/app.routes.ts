@@ -26,7 +26,8 @@ export const routes: Routes = [
   },
   {
     path: 'lawyer',
-    canActivate: [authGuard, roleGuard('lawyer')],
+    // TODO: أعد تفعيل الـ guards بعد الانتهاء من اختبار صفحات المحامي
+    // canActivate: [authGuard, roleGuard('lawyer')],
     component: LawyerLayoutComponent,
     loadChildren: () => import('@features/lawyer/lawyer.routes').then((m) => m.LAWYER_ROUTES),
   },

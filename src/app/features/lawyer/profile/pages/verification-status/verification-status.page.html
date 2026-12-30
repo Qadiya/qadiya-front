@@ -1,0 +1,66 @@
+<div class="mx-auto max-w-6xl space-y-6">
+  <!-- Header -->
+  <header class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h1 class="text-3xl font-extrabold text-primary-main sm:text-4xl">حالة طلب التوثيق</h1>
+      <p class="mt-1 text-sm text-text-muted">الملف المهني / متابعة الطلب</p>
+    </div>
+
+    <a
+      routerLink="/lawyer/profile"
+      class="inline-flex w-fit items-center justify-center rounded-xl border border-secondary-gold bg-white px-6 py-2 text-sm font-bold text-primary-main transition hover:bg-secondary-lighter"
+    >
+      العودة للملف المهني
+    </a>
+  </header>
+
+  <!-- Card 1: Current Status -->
+  <section class="rounded-xl border border-border bg-surface p-6 space-y-4">
+    <p class="text-xs font-medium text-text-muted">الحالة الحالية</p>
+
+    <div class="rounded-xl p-5" [class]="statusBannerClass()">
+      <h2 class="text-lg font-extrabold">{{ statusHeading() }}</h2>
+      <p class="mt-1 text-sm">
+        استُلم طلب التوثيق يوم {{ verification().submittedAtLabel }}.
+      </p>
+      @if (verification().correctionNote) {
+        <p class="mt-2 text-sm font-semibold">ملاحظة الإدارة: {{ verification().correctionNote }}</p>
+      }
+      @if (verification().rejectionReason) {
+        <p class="mt-2 text-sm font-semibold">سبب الرفض: {{ verification().rejectionReason }}</p>
+      }
+    </div>
+
+    <p class="text-sm font-medium text-primary-main">
+      رقم الطلب: {{ verification().requestNumber }}
+    </p>
+  </section>
+
+  <!-- Card 2: Submitted Documents -->
+  <section class="rounded-xl border border-border bg-surface p-6 space-y-3">
+    <h2 class="text-lg font-extrabold text-primary-main">المستندات المرسلة</h2>
+
+    <ul class="space-y-2 text-sm font-medium text-primary-main">
+      <li class="flex items-center gap-2">
+        <span class="text-success">✓</span>
+        <span>{{ verification().documents.personalPhotoName || 'الصورة الشخصية' }}</span>
+      </li>
+      <li class="flex items-center gap-2">
+        <span class="text-success">✓</span>
+        <span>{{ verification().documents.nationalIdName || 'إثبات الهوية' }}</span>
+      </li>
+      <li class="flex items-center gap-2">
+        <span class="text-success">✓</span>
+        <span>{{ verification().documents.barCardName || 'بطاقة نقابة المحامين' }}</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Card 3: What Happens After Review -->
+  <section class="rounded-xl border border-border bg-surface p-6 space-y-2">
+    <h2 class="text-lg font-extrabold text-primary-main">ماذا يحدث بعد المراجعة؟</h2>
+    <p class="text-sm text-text-muted">
+      تظهر نتيجة التوثيق هنا. لو مطلوب تصحيح، هتلاقي البيانات أو المستندات المطلوب استكمالها.
+    </p>
+  </section>
+</div>
