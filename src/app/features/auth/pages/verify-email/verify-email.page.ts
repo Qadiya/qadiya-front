@@ -5,7 +5,7 @@ import { OtpInputComponent } from '@shared/components/otp-input/otp-input.compon
 import { getApiErrorMessage } from '@shared/utils/http-error.util';
 import { AuthApiService } from '../../services/auth-api.service';
 
-const OTP_LENGTH = 4;
+const OTP_LENGTH = 6;
 const RESEND_SECONDS = 30;
 
 /** الصفحة دي بتشتغل في حالتين: بعد التسجيل، وبعد "نسيت كلمة المرور" */
@@ -49,7 +49,7 @@ export class VerifyEmailPage {
   private timerId?: ReturnType<typeof setInterval>;
 
   constructor() {
-   
+
     if (!this.email) {
       this.router.navigateByUrl(this.paths.login);
       return;

@@ -115,7 +115,7 @@
   <button type="submit" [disabled]="loading()" class="btn-primary">
     {{ loading() ? 'جارٍ إنشاء الحساب...' : 'إنشاء حساب' }}
   </button>
-
+<app-social-login (providerSelect)="socialRegister($event)" />
   <p class="text-center text-xs text-ink">
     لديك حساب بالفعل؟
     <a [routerLink]="paths.login" class="font-semibold text-primary-main underline">تسجيل الدخول</a>

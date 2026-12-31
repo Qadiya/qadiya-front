@@ -7,10 +7,11 @@ import { IconComponent } from '@shared/components/icon/icon.component';
 import { getApiErrorMessage } from '@shared/utils/http-error.util';
 import { emailOrMobileValidator, getFirstError } from '@shared/validators';
 import { AuthApiService } from '../../services/auth-api.service';
+import { SocialLoginComponent, SocialProvider } from '@features/auth/components/social-login/social-login.component';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, IconComponent],
+  imports: [ReactiveFormsModule, RouterLink, IconComponent, SocialLoginComponent],
   templateUrl: './login.page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -73,4 +74,10 @@ export class LoginPage {
     if (returnUrl && role && returnUrl.startsWith(`/${role}`)) return returnUrl;
     return this.auth.homeRoute();
   }
+  socialLogin(provider: SocialProvider): void {
+  this.errorMessage.set(null);
+  if (!this.api.startSocialLogin(provider)) {
+    this.errorMessage.set('تسجيل الدخول بجوجل وأبل غير متاح حالياً.');
+  }
+}
 }

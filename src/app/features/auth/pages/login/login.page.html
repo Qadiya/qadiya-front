@@ -65,6 +65,8 @@
     {{ loading() ? 'جارٍ الدخول...' : 'تسجيل دخول' }}
   </button>
 
+  <app-social-login (providerSelect)="socialLogin($event)" />
+
   <p class="text-center text-xs text-ink">
     ليس لديك حساب؟
     <a [routerLink]="paths.register" class="font-semibold text-primary-main underline">إنشاء حساب</a>

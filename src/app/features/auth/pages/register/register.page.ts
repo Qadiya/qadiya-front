@@ -14,13 +14,14 @@ import {
 } from '@shared/validators';
 import { RoleTabsComponent } from '../../components/role-tabs/role-tabs.component';
 import { AuthApiService } from '../../services/auth-api.service';
+import { SocialLoginComponent, SocialProvider } from '@features/auth/components/social-login/social-login.component';
 
 type RegisterField = 'fullName' | 'email' | 'mobile' | 'password' | 'confirmPassword';
 
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink, IconComponent, RoleTabsComponent],
+  imports: [ReactiveFormsModule, RouterLink, IconComponent, RoleTabsComponent, SocialLoginComponent],
   templateUrl: './register.page.html',
 })
 export class RegisterPage {
@@ -94,4 +95,15 @@ export class RegisterPage {
     const role = this.route.snapshot.queryParamMap.get('role');
     return role === 'lawyer' || role === 'client' ? role : null;
   }
+  protected socialRegister(provider: SocialProvider): void {
+  this.errorMessage.set(null);
+  const role = this.role();
+  if (!role) {
+    this.roleError.set('اختر نوع الحساب (محامي أو عميل)');
+    return;
+  }
+  if (!this.api.startSocialLogin(provider, role)) {
+    this.errorMessage.set('التسجيل بجوجل وأبل غير متاح حالياً.');
+  }
+}
 }

@@ -13,8 +13,7 @@ import {
 } from '@core/models';
 import { Observable, mergeMap, of, throwError, timer } from 'rxjs';
 
-
-export const MOCK_OTP = '1234';
+export const MOCK_OTP = '123456';
 
 interface MockAccount {
   password: string;
@@ -92,6 +91,14 @@ export class AuthApiService {
     return this.http.post<void>(`${this.base}/reset-password`, dto);
   }
 
+
+ startSocialLogin(provider: 'google' | 'apple', role?: 'lawyer' | 'client'): boolean {
+  if (APP_CONFIG.useMockApi) return false;
+  const query = role ? `?role=${role}` : '';
+  window.location.assign(`${this.base}/${provider}${query}`);
+  return true;
+}
+
   // ---------- helpers ----------
 
   private mockLogin(dto: LoginDto): Observable<AuthResponse> {
@@ -108,7 +115,6 @@ export class AuthApiService {
       user: account.user,
     });
   }
-
 
   private mockRegister(dto: RegisterDto): Observable<RegisterResponse> {
     const email = dto.email.trim().toLowerCase();
